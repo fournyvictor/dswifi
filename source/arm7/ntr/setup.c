@@ -98,7 +98,7 @@ void Wifi_NTR_SetAssociationID(u16 aid)
 
 void Wifi_NTR_DisableTempPowerSave(void)
 {
-    W_POWER_TX &= ~2;
+    W_POWER_TX |= 2; // GBATEK : bit1=1 desactive la mise en veille auto a l IRQ13
     W_POWER_048 = 0;
 }
 
